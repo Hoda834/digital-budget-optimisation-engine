@@ -30,6 +30,7 @@ from __future__ import annotations
 
 import csv
 import io
+import math
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional, Sequence, Tuple, Union
 
@@ -935,6 +936,8 @@ def _parse_number(raw: Any) -> Optional[float]:
     try:
         v = float(s)
     except ValueError:
+        return None
+    if not math.isfinite(v):
         return None
     if is_percent:
         v = v / 100.0
